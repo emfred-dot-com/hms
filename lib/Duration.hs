@@ -40,11 +40,20 @@ showDuration mode d =
           [_digit] -> "0" ++ str
           digits -> digits
 
+      snap :: Scientific -> Scientific
+      snap n =
+        let r = toRational n
+            rounded = round r
+            eps = 1e-12
+        in if abs (r - (fromInteger rounded)) < eps
+           then fromInteger rounded
+           else n
+
       showSci :: Scientific -> String
       showSci n =
         case mode of
           Decimal ->
-            let str = show n
+            let str = show (snap n)
             in if n < 10.0
                then '0' : str
                else str
